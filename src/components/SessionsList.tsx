@@ -48,10 +48,10 @@ export default function SessionsList({ onSessionSelect }: SessionsListProps) {
 
     // Calculate fastest laps from user sessions
     const fastestLaps = userSessions
-        .filter(session => session.bestLapTime)
-        .sort((a, b) => (a.bestLapTime || 0) - (b.bestLapTime || 0))
+        .filter((session: any) => session.bestLapTime)
+        .sort((a: any, b: any) => (a.bestLapTime || 0) - (b.bestLapTime || 0))
         .slice(0, 4)
-        .map(session => ({
+        .map((session: any) => ({
             id: session.id,
             track: session.trackName,
             car: session.carName,
@@ -222,7 +222,7 @@ export default function SessionsList({ onSessionSelect }: SessionsListProps) {
                 <h2 className="text-xl font-semibold text-white mb-6">Fastest Laps</h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {fastestLaps.map((lap, index) => (
+                    {fastestLaps.map((lap: any, index: number) => (
                         <div key={index} className={`bg-slate-750 rounded-lg p-6 hover-lift smooth-transition animate-scale-in animate-delay-${(index + 1) * 100}`}>
                             <div className="flex items-center justify-between mb-4">
                                 <div>
